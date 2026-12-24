@@ -366,6 +366,17 @@ html.light .host-seg { background: rgba(0,0,0,0.038); border-color: rgba(0,0,0,0
   transition: color 0.22s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .host-seg-item.active { color: #111; font-weight: 600; }
+body.hosted .host-seg-wrap, body.hosted .header-actions { display: none; }
+body.hosted .container { padding-top: 40px !important; }
+html:has(body.hosted) { overflow: hidden; }
+body.hosted { min-height: var(--h, 0px) !important; height: auto !important; flex: none; overflow: hidden; overscroll-behavior: auto; margin-right: 0; padding-right: 0; }
+body.hosted .container { flex: 1 0 auto !important; }
+body.hosted .upload-box { min-height: 121px; }
+body.hosted .modal-overlay { bottom: auto; height: var(--vh, 100%); }
+
+/* ===== 全局禁止滚动条（内容仍可滑动） ===== */
+*, *::before, *::after { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; background: transparent !important; }
 </style>
 <script>
 (function () {
